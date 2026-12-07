@@ -679,6 +679,85 @@ body.arcopen #toasts{top:auto!important;bottom:10px!important}
   #volt .btn{min-height:38px;padding:6px 12px}
 }
 
+/* ===================== DESIGN SIMPLIFIÉ : 5 ESPACES + PROCHAINE ÉTAPE ===================== */
+#top{gap:12px}
+.hbtns{display:flex;gap:6px;flex:none}
+.stat.smain .val{font-size:22px}
+.stat .sub{font-size:12px}
+#hCrysBox[hidden]{display:none}
+/* 5 gros boutons */
+#tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;padding:8px;overflow:visible}
+.tab{flex-direction:column;justify-content:center;gap:2px;padding:9px 4px;font-size:.9em;font-weight:700;color:var(--muted);background:transparent;border:var(--bw) solid transparent;border-radius:calc(var(--radius)*.7);min-width:0}
+.tab .ti{font-size:24px;line-height:1.1}
+.tab .tl{overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.tab.on{background:var(--accent);color:var(--btn-text);border-color:var(--btnBorder);box-shadow:var(--btnShadow)}
+.tab .bdg{top:2px;right:calc(50% - 26px)}
+/* sous-onglets */
+#subnav{display:flex;align-items:center;gap:6px;padding:10px 12px 0;overflow-x:auto;scrollbar-width:none}
+#subnav::-webkit-scrollbar{display:none}
+#subnav:empty{display:none}
+.snb{position:relative;flex:none;display:inline-flex;align-items:center;gap:5px;padding:8px 14px;border-radius:999px;border:var(--bw) solid var(--border);background:var(--panel2);color:var(--text);font-weight:700;font-size:.9em;white-space:nowrap}
+.snb.on{background:var(--text);color:var(--panel);border-color:var(--text)}
+.snb .bdg{position:absolute;top:-6px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--accent2);color:#fff;font-size:11px;line-height:18px;text-align:center;font-weight:800;font-family:system-ui,sans-serif}
+.snb .bdg:empty{display:none}
+.snb.help{margin-left:auto;padding:8px 11px}
+.snb.help.on{background:var(--accent);border-color:var(--accent);color:var(--btn-text)}
+.snb.back{color:var(--accent)}
+.subtitle{font-family:var(--font-title);font-weight:800;font-size:1.05em;white-space:nowrap}
+/* le titre de la vue fait doublon avec les sous-onglets */
+#view>.vhead>h2:first-child{display:none}
+#view>.vhead{justify-content:flex-end}
+#view>.vhead:has(>h2:only-child){display:none}
+.warn{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.warn .btn{min-height:36px;padding:6px 12px}
+/* moins de texte : les explications s'affichent avec ℹ️ */
+body:not(.help) #view .hint:not([data-x]){display:none}
+body:not(.help) .row .desc{display:none}
+.row .meta{gap:2px 10px}
+.row .cost{color:var(--accent)}
+.row .en:empty{display:none}
+/* menu Plus */
+.plusgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
+.ptile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:18px 8px;min-height:104px;background:var(--panel2);border:var(--bw) solid var(--border);border-radius:calc(var(--radius)*.8);font-size:1em;color:var(--text)}
+.ptile .pti{font-size:34px;line-height:1}
+.ptile .bdg{position:absolute;top:8px;right:8px;min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--accent2);color:#fff;font-size:12px;line-height:20px;font-weight:800;font-family:system-ui,sans-serif}
+.ptile .bdg:empty{display:none}
+.ptile:active{transform:scale(.97)}
+/* carte « Prochaine étape » */
+.next{width:100%;box-sizing:border-box;display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 12px;border-radius:calc(var(--radius)*.8);background:var(--panel2);border:var(--bw) solid var(--border)}
+.next.ready{border-color:var(--accent);box-shadow:0 0 0 3px var(--halo)}
+.nx-ic{font-size:30px;text-align:center;line-height:1}
+.nx-tx{display:flex;flex-direction:column;min-width:0}
+.nx-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.nx-t{font-size:1em;line-height:1.2}
+.nx-s{color:var(--muted);font-size:.82em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nx-bar{height:6px;margin-top:5px;border-radius:999px;background:var(--panel);border:var(--bw) solid var(--border);overflow:hidden}
+.nx-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2));transition:width .4s}
+.nx-btn{min-height:44px;min-width:92px;font-size:.95em;white-space:nowrap}
+.nx-btn[disabled]{opacity:.45;cursor:default}
+.nx-btn.ready{animation:nxPulse 1.6s ease-in-out infinite}
+@keyframes nxPulse{50%{transform:scale(1.05)}}
+body.fsmode .next{display:none}
+@media (max-width:820px){
+  #top{display:grid;grid-template-columns:1fr auto;gap:6px 8px}
+  .brand{grid-column:1}
+  .hbtns{grid-column:2;grid-row:1}
+  .res{grid-column:1 / -1;grid-template-columns:1.4fr 1fr 1fr}
+  .res:has(#hCrysBox[hidden]){grid-template-columns:1.4fr 1fr}
+  .stat.smain .val{font-size:18px}
+  .era-badge{font-size:11px}
+  #app{padding-bottom:96px}
+  #tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:6px 6px calc(8px + env(safe-area-inset-bottom))}
+  .tab,body.era-1 .tab{flex:none;min-width:0;padding:7px 2px;font-size:11px;gap:2px}
+  body.era-1 .tab{font-size:12px}
+  .tab .ti{font-size:25px}
+  #subnav{padding:10px 10px 0}
+  .snb{padding:9px 14px;font-size:.92em}
+  .next{padding:9px 10px;gap:8px;grid-template-columns:38px minmax(0,1fr) auto}
+  .nx-ic{font-size:26px}
+  .plusgrid{grid-template-columns:repeat(2,1fr)}
+}
+
 /* ===================== TÉLÉPHONE À L’HORIZONTALE (PAYSAGE) ===================== */
 @media (orientation:landscape) and (max-height:520px){
   html,body{height:100%;overflow:hidden;overscroll-behavior:none}
@@ -744,6 +823,27 @@ body.arcopen #toasts{top:auto!important;bottom:10px!important}
   .stat .sub{display:none}
   .era-badge{display:none}
 }
+
+@media (orientation:landscape) and (max-height:520px){
+  #top{display:flex}
+  .hbtns .iconbtn{width:30px;height:30px}
+  #tabs,body.era-1 #tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px;padding:3px}
+  .tab,body.era-1 .tab{flex:none;min-width:0;flex-direction:row;justify-content:center;gap:4px;padding:5px 4px;font-size:11px}
+  .tab .ti{font-size:17px}
+  .tab .bdg{top:-2px;right:2px}
+  #subnav{padding:6px 8px 0;gap:4px}
+  .snb{padding:5px 10px;font-size:.8em}
+  .next{padding:5px 8px;gap:6px;grid-template-columns:28px minmax(0,1fr) auto;flex:none}
+  .nx-ic{font-size:20px}
+  .nx-lbl{display:none}
+  .nx-t{font-size:.85em}
+  .nx-s{font-size:.72em}
+  .nx-btn{min-height:34px;min-width:70px;padding:4px 10px;font-size:.82em}
+  .plusgrid{grid-template-columns:repeat(4,1fr);gap:6px}
+  .ptile{min-height:74px;padding:8px 4px}
+  .ptile .pti{font-size:26px}
+}
+@media (orientation:landscape) and (max-height:520px) and (max-width:720px){ .tab .tl{display:none} .tab .ti{font-size:20px} }
 </style>
 </head>
 <body class="era-0">
@@ -753,14 +853,13 @@ body.arcopen #toasts{top:auto!important;bottom:10px!important}
     <div class="brand">
       <span class="logo">🛰️</span>
       <div><h1>Cosmic Factory</h1><div class="era-badge" id="eraName">Ère I · Prototype</div></div>
-      <button class="iconbtn" id="muteBtn" type="button" title="Son">🔊</button>
-      <button class="iconbtn" id="accBtn" type="button" title="Mon compte">🧑‍🚀</button>
     </div>
     <div class="res">
-      <div class="stat"><span class="lbl">Métal</span><span class="val" id="hMetal">0</span><span class="sub" id="hMps">0 /s</span></div>
-      <button class="stat" id="hEnergyBox" type="button" title="Voir l’énergie"><span class="lbl">Énergie</span><span class="val" id="hEnergy">5 ⚡</span><span class="sub" id="hEff">100 %</span></button>
-      <button class="stat" id="hCrysBox" type="button" title="Voir le prestige"><span class="lbl">Cristaux</span><span class="val" id="hCrys">0 ✦</span><span class="sub" id="hCrysSub">+0 % prod</span></button>
+      <div class="stat smain"><span class="val" id="hMetal">0</span><span class="sub" id="hMps">0 /s</span></div>
+      <button class="stat" id="hEnergyBox" type="button" title="Voir l’énergie"><span class="val" id="hEnergy">5 ⚡</span><span class="sub" id="hEff">100 %</span></button>
+      <button class="stat" id="hCrysBox" type="button" title="Voir le prestige"><span class="val" id="hCrys">0 ✦</span><span class="sub" id="hCrysSub">+0 % prod</span></button>
     </div>
+    <div class="hbtns"><button class="iconbtn" id="muteBtn" type="button" title="Son">🔊</button><button class="iconbtn" id="accBtn" type="button" title="Mon profil">🧑‍🚀</button></div>
   </header>
   <main>
     <section id="core" class="panel">
@@ -768,7 +867,6 @@ body.arcopen #toasts{top:auto!important;bottom:10px!important}
       <div id="bossBar" hidden></div>
       <div id="evBanner" hidden></div>
       <div id="volt" hidden></div>
-      <div class="goal" id="goal"><div id="goalT"></div><div id="goalP" hidden><div class="gl"><span id="goalL1"></span><span id="goalL2"></span></div><div class="gbar"><i id="goalBar"></i></div></div></div>
       <div id="rockWrap">
         <div id="halo"></div>
         <canvas id="scene" aria-hidden="true"></canvas>
@@ -776,16 +874,13 @@ body.arcopen #toasts{top:auto!important;bottom:10px!important}
         <button id="bossBtn" type="button" aria-label="Frapper la comète" hidden></button>
         <button class="iconbtn fsbtn" id="fsBtn" type="button" title="Plein écran">⛶</button>
       </div>
-      <div class="chips"><span class="chip" id="cClick"></span><span class="chip" id="cMps"></span><span class="chip" id="cAuto" hidden></span><span class="chip star" id="cStars"></span></div>
+      <div class="chips"><span class="chip" id="cClick"></span><span class="chip" id="cAuto" hidden></span></div>
       <div id="buffs"></div>
-      <div class="minis">
-        <div class="mini">🔩 Cette ère<b id="mRun">0</b></div>
-        <div class="mini">🏗️ Bâtiments<b id="mBld">0</b></div>
-        <div class="mini">👆 Clics<b id="mClk">0</b></div>
-      </div>
+      <div class="next" id="next"><div class="nx-ic"></div><div class="nx-tx"><span class="nx-lbl">Prochaine étape</span><b class="nx-t"></b><small class="nx-s"></small><div class="nx-bar" hidden><i></i></div></div><button class="btn nx-btn" type="button" hidden></button></div>
     </section>
     <section id="panel" class="panel">
       <nav id="tabs"></nav>
+      <div id="subnav"></div>
       <div id="view"></div>
     </section>
   </main>
@@ -2813,7 +2908,7 @@ function applyEra() {
   $('#eraName').textContent = ERAS[e].n + ' · style ' + ERAS[st].s;
   if (st === curEra) return;
   curEra = st;
-  document.body.className = 'era-' + st + (document.body.classList.contains('fsmode') ? ' fsmode' : '');
+  document.body.className = 'era-' + st + ['fsmode', 'arcopen'].filter(c => document.body.classList.contains(c)).map(c => ' ' + c).join('') + (S.opts.help ? ' help' : '');
   const tc = $('#themeColor'); if (tc) tc.setAttribute('content', ['#eef0f3', '#14122b', '#7b5cff', '#05010f'][st]);
   Scene3D.setEra(st);
   drawStars();
@@ -3028,13 +3123,60 @@ function milestone(v, target) {
   const hi = Math.pow(10, k), lo = k > 1 ? Math.pow(10, k - 1) : 0;
   return { p: (v - lo) / (hi - lo), l1: `Palier ${k}/${top}`, l2: `${fmt(v)} / ${fmt(hi)}` };
 }
-function renderGoal() {
-  const g = goalInfo();
-  $('#goalT').innerHTML = g.t;
-  const has = g.p != null && isFinite(g.p);
-  $('#goalP').hidden = !has;
-  if (has) { $('#goalBar').style.width = (Math.max(0, Math.min(1, g.p)) * 100).toFixed(1) + '%'; $('#goalL1').textContent = g.l1 || ''; $('#goalL2').textContent = g.l2 || ''; }
+/* ===================== PROCHAINE ÉTAPE (conseil + bouton d'action) ===================== */
+function bestBuilding() {
+  let best = -1, bv = Infinity;
+  for (let i = 0; i < B.length; i++) { if (!bVisible(i)) continue; const v = unitCost('b', i) / (B[i].p * bMult(i)); if (v < bv) { bv = v; best = i; } }
+  return best < 0 ? 0 : best;
 }
+function bestEnergy() {
+  let best = 0, bv = Infinity;
+  for (let j = 0; j < E.length; j++) { if (!eVisible(j)) continue; const v = unitCost('e', j) / (E[j].g * eMult(j) * energySkillMult()); if (v < bv) { bv = v; best = j; } }
+  return best;
+}
+const waitTxt = c => { if (S.metal >= c) return ''; const s = (c - S.metal) / Math.max(lastMps, 1e-9); return !(lastMps > 0) || !isFinite(s) || (s > 600 && S.totalAll < 1e6) ? 'touche l’astéroïde pour aller plus vite' : `encore ${fmtTime(s)}`; };
+function buyStep(kind, i, ic, t) {
+  const c = unitCost(kind, i), d = kind === 'b' ? B[i] : E[i];
+  return { ic, t, s: d.n, btn: `🔩 ${fmt(c)}`, dis: S.metal < c, p: Math.min(1, S.metal / c), w: waitTxt(c), act: () => buy(kind, i) };
+}
+function nextStep() {
+  const now = Date.now();
+  if (S.clicks < 5 && S.totalAll < 60) return { ic: '👆', t: 'Touche l’astéroïde', s: 'pour extraire ton premier métal', p: S.clicks / 5 };
+  if (S.chests.length) { const r = S.chests[0]; return { ic: CHEST[r].ic, t: `${CHEST[r].n} à ouvrir`, s: S.chests.length > 1 ? `+ ${S.chests.length - 1} autre${S.chests.length > 2 ? 's' : ''}` : 'Une récompense t’attend', btn: 'Ouvrir', act: () => openChest(0) }; }
+  const xi = S.exps.findIndex(x => x.end <= now);
+  if (xi >= 0) return { ic: '🛬', t: 'Expédition de retour', s: DEST[S.exps[xi].d].n, btn: 'Récupérer', act: () => collectExp(xi) };
+  if (isXmas()) { const d = Array.from({ length: 24 }, (_, k) => k + 1).find(k => adventOpenable(k) && !adventOpened().includes(k)); if (d) return { ic: '🎄', t: 'Calendrier de l’Avent', s: `Case du ${d} décembre`, btn: 'Ouvrir', act: () => openAdvent(d) }; }
+  const pg = pendingGifts(); if (pg.length) return { ic: '🎁', t: 'Cadeau reçu', s: `de ${pg[0].ps}`, btn: 'Ouvrir', act: () => claimGift(pg[0]) };
+  const g = prestigeGain();
+  if (g >= 1 && (S.prestiges === 0 || g >= Math.max(1, S.crystalsTotal * .5))) return { ic: '🌀', t: 'Nouvelle Ère disponible', s: `+${fmt(g)} ✦ cristaux`, btn: 'Voir', act: () => switchTab('prestige') };
+  if (SK.some(s => !S.skills[s.id] && s.req.every(r => S.skills[r]) && S.crystals >= s.c)) return { ic: '🌳', t: 'Compétence à débloquer', s: `${fmt(S.crystals)} ✦ à dépenser`, btn: 'Voir', act: () => switchTab('arbre') };
+  if (lastEff < 1) return buyStep('e', bestEnergy(), '⚡', `Manque d’énergie (${Math.floor(lastEff * 100)} %)`);
+  const ups = availUps(), au = ups.find(u => S.metal >= upCost(u));
+  if (au) return { ic: '🔧', t: 'Amélioration à acheter', s: au.n, btn: `🔩 ${fmt(upCost(au))}`, act: () => buyUp(au) };
+  const bi = bestBuilding(), need = (B[bi].e || 0) * consMult();
+  if (need > 0 && lastSupply - lastDemand < need) { const j = bestEnergy(), st = buyStep('e', j, '⚡', 'Prépare l’énergie'); st.s = `${E[j].n} · pour ta prochaine machine`; return st; }
+  const st = buyStep('b', bi, B[bi].ic, 'Meilleur achat');
+  const up = ups[0]; if (up && upCost(up) < unitCost('b', bi) * .6) return { ic: '🔧', t: 'Prochaine amélioration', s: up.n, btn: `🔩 ${fmt(upCost(up))}`, dis: S.metal < upCost(up), p: S.metal / upCost(up), w: waitTxt(upCost(up)), act: () => buyUp(up) };
+  return st;
+}
+let nextKey = '';
+function renderNext() {
+  const box = $('#next'); if (!box) return;
+  const n = nextStep(), key = [n.ic, n.t, n.s, n.btn, !!n.dis, n.w].join('|');
+  if (key !== nextKey) {
+    nextKey = key;
+    box.querySelector('.nx-ic').textContent = n.ic;
+    box.querySelector('.nx-t').textContent = n.t;
+    box.querySelector('.nx-s').textContent = n.s + (n.w ? ` · ${n.w}` : '');
+    const b = box.querySelector('.nx-btn'); b.hidden = !n.btn; b.textContent = n.btn || ''; b.disabled = !!n.dis;
+    b.classList.toggle('ready', !n.dis && !!n.btn);
+    box.classList.toggle('ready', !n.dis && !!n.btn);
+  }
+  box._act = n.act;
+  const bar = box.querySelector('.nx-bar'); bar.hidden = n.p == null || !n.dis && n.btn != null;
+  if (!bar.hidden) bar.firstElementChild.style.width = (Math.max(0, Math.min(1, n.p)) * 100).toFixed(1) + '%';
+}
+function renderGoal() { renderNext(); }
 
 /* ===================== ONGLETS ===================== */
 const TABS = [
@@ -3043,31 +3185,67 @@ const TABS = [
   ['social', '💬', 'Social'], ['classement', '👥', 'Classement'], ['compte', '👤', 'Profil'], ['options', '⚙️', 'Options'],
 ];
 let tab = 'usine', V = null;
+/* ===================== NAVIGATION : 5 ESPACES ===================== */
+const SECTIONS = [
+  { id: 'usine', ic: '🏭', n: 'Usine', subs: ['usine', 'energie'] },
+  { id: 'amelio', ic: '🔧', n: 'Améliorer', subs: ['amelio', 'atelier'] },
+  { id: 'missions', ic: '🎯', n: 'Missions', subs: ['missions', 'expe', 'arcade'] },
+  { id: 'prestige', ic: '🌀', n: 'Prestige', subs: ['prestige', 'arbre'] },
+  { id: 'plus', ic: '☰', n: 'Plus', subs: ['boutique', 'succes', 'journal', 'social', 'classement', 'compte', 'options'] },
+];
+const TABINFO = Object.fromEntries(TABS.map(([id, ic, n]) => [id, { ic, n }]));
+TABINFO.usine.n = 'Bâtiments'; TABINFO.prestige.n = 'Nouvelle Ère';
+const secOf = id => id === 'plus' ? SECTIONS[4] : SECTIONS.find(s => s.subs.includes(id)) || SECTIONS[0];
+const lastSub = {};
+const BADGES = {};
 function buildTabs() {
   const nav = $('#tabs'); nav.innerHTML = '';
-  TABS.forEach(([id, ic, n]) => {
-    const b = el('button', 'tab', `<span class="ti">${ic}</span><span>${n}</span><span class="bdg" data-b="${id}"></span>`);
-    b.type = 'button'; b.dataset.t = id; b.onclick = () => switchTab(id); nav.append(b);
+  SECTIONS.forEach(sec => {
+    const b = el('button', 'tab', `<span class="ti">${sec.ic}</span><span class="tl">${sec.n}</span><span class="bdg" data-sb="${sec.id}"></span>`);
+    b.type = 'button'; b.dataset.s = sec.id;
+    b.onclick = () => { if (sec.id === 'plus') switchTab('plus'); else switchTab(secOf(tab).id === sec.id ? tab : (lastSub[sec.id] || sec.subs[0])); };
+    nav.append(b);
+  });
+}
+function renderSubnav() {
+  const sn = $('#subnav'), sec = secOf(tab); sn.innerHTML = '';
+  if (sec.id === 'plus') {
+    if (tab !== 'plus') { const back = el('button', 'snb back', `← Plus`); back.type = 'button'; back.onclick = () => switchTab('plus'); sn.append(back); const t = el('span', 'subtitle'); t.textContent = TABINFO[tab].ic + ' ' + TABINFO[tab].n; sn.append(t); }
+  } else sec.subs.forEach(id => {
+    const b = el('button', 'snb' + (id === tab ? ' on' : ''), `<span>${TABINFO[id].ic}</span> ${TABINFO[id].n}<span class="bdg" data-b="${id}"></span>`);
+    b.type = 'button'; b.dataset.t = id; b.onclick = () => switchTab(id); sn.append(b);
+  });
+  const h = el('button', 'snb help' + (document.body.classList.contains('help') ? ' on' : ''), 'ℹ️'); h.type = 'button'; h.title = 'Afficher les explications';
+  h.onclick = () => { S.opts.help = !S.opts.help; document.body.classList.toggle('help', !!S.opts.help); h.classList.toggle('on', !!S.opts.help); saveLocal(); };
+  sn.append(h);
+  paintBadges();
+}
+function paintBadges() {
+  document.querySelectorAll('[data-b]').forEach(e => { e.textContent = BADGES[e.dataset.b] || ''; });
+  SECTIONS.forEach(sec => {
+    let num = 0, str = '';
+    sec.subs.forEach(id => { const v = BADGES[id]; if (typeof v === 'number') num += v; else if (v && !str) str = v; });
+    const e = document.querySelector(`[data-sb="${sec.id}"]`); if (e) e.textContent = num ? fmt(num) : str;
   });
 }
 function switchTab(id) {
   if (!VIEWS[id]) id = 'usine';
   tab = id; S.opts.tab = id;
-  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.t === id));
+  const sec = secOf(id); if (id !== 'plus') lastSub[sec.id] = id;
+  document.querySelectorAll('#tabs .tab').forEach(b => b.classList.toggle('on', b.dataset.s === sec.id));
+  renderSubnav();
   const v = $('#view'); v.innerHTML = '';
   V = VIEWS[id]; V.build(v); V.update && V.update(true);
   if (id === 'succes') newAch = 0;
   if (id === 'social') chatUnread = 0;
   updatePresence();
-  const tb = document.querySelector(`.tab[data-t="${id}"]`), bar = $('#tabs');
-  if (tb && bar && bar.scrollWidth > bar.clientWidth + 4) { const rb = bar.getBoundingClientRect(), rt = tb.getBoundingClientRect(), l = bar.scrollLeft + (rt.left - rb.left) - (rb.width - rt.width) / 2; bar.scrollTo({ left: Math.max(0, l), behavior: 'smooth' }); }
   v.scrollTop = 0;
-  if (innerWidth <= 820 && innerWidth < innerHeight * 1.2 && document.activeElement && document.activeElement.classList.contains('tab')) {
+  if (innerWidth <= 820 && innerWidth < innerHeight * 1.2 && document.activeElement && document.activeElement.closest && document.activeElement.closest('#tabs, #subnav, #next, .plusgrid')) {
     const p = $('#panel'); const top = p.getBoundingClientRect().top + scrollY - 110; if (scrollY > top) scrollTo({ top, behavior: 'smooth' });
   }
 }
 function updateBadges() {
-  const set = (id, v) => { const b = document.querySelector(`[data-b="${id}"]`); if (b) b.textContent = v || ''; };
+  const set = (id, v) => { BADGES[id] = v || ''; };
   set('amelio', availUps().filter(u => S.metal >= upCost(u)).length || '');
   set('energie', lastEff < 1 ? '!' : '');
   const pg = prestigeGain(); set('prestige', pg >= 1 ? '+' + fmt(pg) : '');
@@ -3079,6 +3257,7 @@ function updateBadges() {
   set('arcade', ARC.some(a => arcLeft(a.id) === ARC_MAX) && S.arcadeWins === 0 ? '!' : '');
   set('boutique', SHOP.some(it => it.p > 0 && !S.shop.own[it.id] && S.stars >= it.p) && S.stars >= 30 ? '★' : '');
   set('missions', (S.chests.length + (isXmas() ? Array.from({ length: 24 }, (_, i) => i + 1).filter(d => adventOpenable(d) && !adventOpened().includes(d)).length : 0)) || '');
+  paintBadges();
 }
 
 /* Ligne bâtiment / énergie */
@@ -3106,7 +3285,7 @@ function updateRow(r) {
   if (kind === 'b') {
     const u = unitProd(i);
     r._p.textContent = `+${fmt(u, 2)}/s chacun${S.b[i] ? ` · total ${fmt(u * S.b[i], 1)}/s` : ''}`;
-    r._e.textContent = B[i].e ? `⚡ ${fmt(B[i].e * consMult(), 1)} chacun` : '⚡ 0';
+    r._e.textContent = B[i].e ? `⚡ ${fmt(B[i].e * consMult(), 1)}` : '';
     r._n.textContent = S.b[i];
   } else {
     const u = E[i].g * eMult(i) * energySkillMult();
@@ -3229,6 +3408,14 @@ function renderTeam(box) {
   box.append(f);
 }
 const VIEWS = {
+  plus: {
+    build(v) {
+      v.innerHTML = '<div class="plusgrid"></div>';
+      const g = v.firstElementChild;
+      SECTIONS[4].subs.forEach(id => { const b = el('button', 'ptile', `<span class="pti">${TABINFO[id].ic}</span><b>${TABINFO[id].n}</b><span class="bdg" data-b="${id}"></span>`); b.type = 'button'; b.dataset.t = id; b.onclick = () => switchTab(id); g.append(b); });
+      paintBadges();
+    },
+  },
   atelier: {
     build(v) {
       v.innerHTML = `<div class="vhead"><h2>⚗️ Atelier</h2><span class="pill" data-x="n"></span></div>
@@ -4203,22 +4390,17 @@ function showProfile(p) {
 /* ===================== BOUCLE ===================== */
 let lastTick = Date.now(), secAcc = 0, saveAcc = 0;
 function updateHeader() {
-  $('#hMetal').textContent = fmt(S.metal);
-  $('#hMps').textContent = fmt(lastMps, 1) + ' /s' + (buffMult('prod') > 1 ? ' 🔥' : '');
-  $('#hEnergy').textContent = fmt(lastSupply) + ' ⚡';
-  $('#hEff').textContent = lastEff < 1 ? `Surcharge · ${Math.floor(lastEff * 100)} %` : `Utilisé ${fmt(lastDemand)}`;
+  $('#hMetal').textContent = '🔩 ' + fmt(S.metal);
+  $('#hMps').textContent = '+' + fmt(lastMps, 1) + ' /s' + (buffMult('prod') > 1 ? ' 🔥' : '');
+  $('#hEnergy').textContent = lastEff < 1 ? `⚡ ${Math.floor(lastEff * 100)} %` : '⚡ ' + fmt(lastSupply);
+  $('#hEff').textContent = lastEff < 1 ? 'Manque d’énergie' : `utilisé ${fmt(lastDemand)}`;
   $('#hEnergyBox').classList.toggle('low', lastEff < 1);
-  $('#hCrys').textContent = fmt(S.crystals) + ' ✦';
+  $('#hCrysBox').hidden = !(S.crystalsTotal > 0 || S.prestiges > 0 || prestigeGain() > 0);
+  $('#hCrys').textContent = '✦ ' + fmt(S.crystals);
   $('#hCrysSub').textContent = '+' + fmt(S.crystalsTotal * 2) + ' % prod';
-  $('#cClick').innerHTML = `👆 <b>+${fmt(clickValue(), 1)}</b> par clic`;
-  $('#cMps').innerHTML = `⚙️ <b>${fmt(lastMps, 1)}</b> /s`;
-  $('#cMps').classList.toggle('warn2', lastEff < 1);
-  $('#cStars').innerHTML = `⭐ <b>${fmt(S.stars)}</b>` + (S.plasma >= 1 || S.nanites >= 1 ? ` · 🔮 <b>${fmt(S.plasma)}</b> · 🧬 <b>${fmt(S.nanites)}</b>` : '');
+  $('#cClick').innerHTML = `👆 <b>+${fmt(clickValue(), 1)}</b> par toucher`;
   const ac = autoClicksPerSec(); $('#cAuto').hidden = !ac; if (ac) $('#cAuto').innerHTML = `🦾 <b>${ac}</b> clics auto/s`;
   $('#rockWrap').classList.toggle('boost', buffMult('prod') > 1);
-  $('#mRun').textContent = fmt(S.totalRun);
-  $('#mBld').textContent = fmt(totalBuildings());
-  $('#mClk').textContent = fmt(S.clicks);
   if (document.body.classList.contains('fsmode')) { $('#fsMetal').textContent = '🔩 ' + fmt(S.metal); $('#fsMps').textContent = fmt(lastMps, 1) + ' /s'; }
   renderBuffs();
 }
@@ -4254,7 +4436,9 @@ function tick() {
   eventTick(now); renderEvent(); bossTick(now, dt > 60 ? 0 : dt);
   updateHeader();
   if (V && V.update) V.update();
+  if (++nextAcc >= 3) { nextAcc = 0; renderNext(); }
 }
+let nextAcc = 0;
 
 /* ===================== EFFET 3D SUR LES CARTES ===================== */
 if (window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches) {
@@ -4311,6 +4495,8 @@ function init() {
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('fsmode') && $('#modal').hidden) setFS(false); });
   updateMute(); checkMissions(); renderEvent(true);
   $('.brand .logo').addEventListener('click', logoTap);
+  document.body.classList.toggle('help', !!S.opts.help);
+  $('#next .nx-btn').onclick = () => { const f = $('#next')._act; if (f) { f(); nextKey = ''; computeProd(); renderNext(); updateHeader(); updateBadges(); V && V.update && V.update(true); } };
   if (!S.flags.diffRev) { const old = S.totalAll > 0; S.flags.diffRev = true; saveLocal(); if (old) { const show = () => { if (gateOpen || !$('#modal').hidden) { setTimeout(show, 3000); return; } modal('🔥 Difficulté Révolution', '<p>Cosmic Factory devient aussi exigeant que <b>Revolution Idle</b> :</p><ul class="keep"><li>Production des bâtiments divisée par 2</li><li>Coûts des bâtiments et de l’énergie qui montent plus vite</li><li>Améliorations ×4, compétences ×2 (sauf la première)</li><li>Bonus gratuits (coffres, météorites, cadeaux…) divisés par 2</li><li>Hors-ligne : 15 % des gains, 4 h max au départ</li><li>Saut galactique à 200 cristaux</li></ul><p class="muted">Tu gardes tout ce que tu as déjà gagné.</p>', [{ label: 'Je relève le défi 💪' }]); }; setTimeout(show, 1800); } }
   if (isXmas() && S.opts.xmas !== false && S.flags.xmasHello !== new Date().getFullYear()) { S.flags.xmasHello = new Date().getFullYear(); setTimeout(() => toast('🎄 <b>Le mode Noël est activé !</b> Neige, musique de fête et calendrier de l’Avent (onglet Missions). Tu peux le couper dans Options.', 7000), 2500); }
   initCloud();
